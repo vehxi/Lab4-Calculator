@@ -15,7 +15,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # --- Python для генератора ---
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -24,10 +23,9 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
-      - name: Generate tests from YAML
+      - name: Generate tests
         run: python generator/gen_tests.py --config config.yaml
 
-      # --- .NET ---
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -39,10 +37,9 @@ jobs:
       - name: Build
         run: dotnet build --no-restore
 
-      - name: Run tests
+      - name: Test
         run: dotnet test --no-build --verbosity normal --logger "trx;LogFileName=test-results.trx"
 
-      # --- Артефакты ---
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
